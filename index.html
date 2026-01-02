@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twinkling Star | DNA Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --sunshine: #ffcc00; --bg: #000428; --parchment: #e4d5b7; }
+        body, html { margin: 0; padding: 0; background: var(--bg); color: white; overflow: hidden; font-family: 'Courier New', Courier, monospace; scroll-behavior: smooth; }
+
+        /* --- STAGE 1: THE MAP --- */
+        #map-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1a1005; z-index: 10000; display: flex; justify-content: center; align-items: center; transition: 2s; }
+        .parchment { width: 420px; height: 580px; background: var(--parchment); background-image: url('https://www.transparenttextures.com/patterns/old-map.png'); border: 15px solid #5d4037; border-radius: 5px; box-shadow: 0 0 50px #000; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #3e2723; transition: 1.5s; padding: 25px; }
+        .unfolding { transform: scale(5); opacity: 0; pointer-events: none; }
+
+        /* --- STAGE 2: NEON LAB --- */
+        #science-portal { display: none; opacity: 0; transition: 2s; height: 100vh; overflow-y: auto; perspective: 1500px; }
+        .neon-header { font-size: 3.5rem; color: var(--neon); text-shadow: 0 0 25px var(--neon); animation: float 4s ease-in-out infinite; text-align: center; margin-top: 80px; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+        /* --- SPINNING DNA HELIX --- */
+        #dna-rail { position: fixed; right: 5%; top: 0; width: 120px; height: 100%; z-index: 1; transform-style: preserve-3d; }
+        .dna-pair { position: absolute; width: 100%; height: 2px; transform-style: preserve-3d; opacity: 0; transition: 0.5s; }
+        .dna-dot { width: 12px; height: 12px; background: var(--neon); border-radius: 50%; position: absolute; box-shadow: 0 0 15px var(--neon); }
+        .dna-bar { height: 2px; background: rgba(0, 242, 255, 0.4); position: absolute; width: 100%; top: 5px; }
+        
+        /* Rotating Animation */
+        .spinning { animation: rotateDNA 4s linear infinite; }
+        @keyframes rotateDNA {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* --- CONTENT CARDS --- */
+        .glass-card { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border-radius: 20px; border-left: 4px solid var(--neon); margin: 80px 0; padding: 40px; position: relative; z-index: 2; border-right: 1px solid rgba(0, 242, 255, 0.1); }
+        .img-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 25px 0; }
+        .img-grid img { width: 100%; height: 200px; object-fit: cover; border: 2px solid var(--neon); border-radius: 10px; transition: 0.3s; }
+        .img-grid img:hover { filter: brightness(1.2); transform: translateY(-5px); }
+
+        .quote-box { border-top: 1px solid var(--neon); border-bottom: 1px solid var(--neon); padding: 40px; margin: 60px 0; text-align: center; font-style: italic; color: var(--sunshine); }
+        footer { padding: 60px; text-align: center; background: rgba(0, 0, 0, 0.3); color: var(--neon); letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+
+    <iframe id="magic-audio" style="display:none" width="0" height="0" src="https://www.youtube.com/embed/Htaj3o3JD8I?enablejsapi=1" frameborder="0"></iframe>
+
+    <div id="map-container">
+        <div class="parchment" id="map-element" onclick="startMagic()">
+            <h1 style="font-family: 'Garamond', serif;">THE MAP OF REGENERATION</h1>
+            <p><i>A Twinkling Star Discovery</i></p>
+            <hr style="width: 50%; border-color: #3e2723;">
+            <div id="hint" class="mt-4">TAP TO REVEAL</div>
+        </div>
+    </div>
+
+    <div id="science-portal">
+        <div id="dna-rail"></div>
+
+        <div class="container">
+            <h1 class="neon-header">NEUROTOXICITY & REGENERATION</h1>
+            
+            <div class="glass-card">
+                <h3 class="text-info">SYSTEM LOG: 2026</h3>
+                <p>Welcome to the Virtual Research Wing. Our focus is the <strong>Neurotoxicity Analysis</strong> of brain structures. Heavy metals like lead and mercury act as synaptic inhibitors, degrading the "Geography" of the human mind. Using <strong>Zebrafish-to-Human</strong> gene extraction, we aim to rebuild these pathways.</p>
+            </div>
+
+            <div class="glass-card">
+                <h4 class="text-info mb-4">Laboratory Evidence</h4>
+                <div class="img-grid">
+                    <img src="https://images.unsplash.com/photo-1579152276502-54230247a1ec?w=400" alt="Scanner">
+                    <img src="https://images.unsplash.com/photo-1530210124550-912dc1381cb8?w=400" alt="Neural">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=400" alt="DNA Lab">
+                    <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=400" alt="Microscope">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4"><iframe width="100%" height="250" src="https://www.youtube.com/embed/mAY8hcG3QA8" frameborder="0" allowfullscreen></iframe></div>
+                <div class="col-md-6 mb-4"><iframe width="100%" height="250" src="https://www.youtube.com/embed/IiPL5HgP5mI" frameborder="0" allowfullscreen></iframe></div>
+                <div class="col-md-6 mb-4"><iframe width="100%" height="250" src="https://www.youtube.com/embed/vM8KzdKjdGA" frameborder="0" allowfullscreen></iframe></div>
+                <div class="col-md-6 mb-4"><iframe width="100%" height="250" src="https://www.youtube.com/embed/Bw1U7_Tk0H0" frameborder="0" allowfullscreen></iframe></div>
+            </div>
+
+            <div class="glass-card">
+                <h4 class="text-info">RESEARCH SUMMARY</h4>
+                <p>• Neoblast Propagation: Active<br>• Gene Extraction: Completed<br>• Synaptic Repair: In Progress</p>
+                <p>Always keep the vision. Science is the tool; imagination is the power.</p>
+            </div>
+
+            <div class="quote-box">
+                "The future belongs to those who dare to imagine beyond the limits of today, filled with vision and courage."
+            </div>
+
+            <footer>
+                <p>CREATED BY TWINKLING STAR 🌟</p>
+                <small>Sunshine Research Group &copy; 2026</small>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function startMagic() {
+            let answer = prompt("Tell me the three magical words:");
+            
+            if(answer && answer.toLowerCase().includes("always be happy")) {
+                document.getElementById('hint').innerHTML = "WELCOME...";
+                document.getElementById('magic-audio').src += "&autoplay=1";
+                
+                setTimeout(() => {
+                    document.getElementById('map-element').classList.add('unfolding');
+                    setTimeout(() => {
+                        document.getElementById('map-container').style.display = 'none';
+                        document.getElementById('science-portal').style.display = 'block';
+                        setTimeout(() => {
+                            document.getElementById('science-portal').style.opacity = '1';
+                            document.body.style.overflow = 'auto';
+                            buildDNAHelix();
+                        }, 100);
+                    }, 1500);
+                }, 1000);
+            } else {
+                alert("The map remains silent. Please try again.");
+            }
+        }
+
+        function buildDNAHelix() {
+            const rail = document.getElementById('dna-rail');
+            for(let i=0; i<80; i++) {
+                let pair = document.createElement('div');
+                pair.className = 'dna-pair spinning';
+                pair.style.top = (i * 35) + 'px';
+                pair.style.animationDelay = (i * 0.1) + 's';
+                pair.id = 'pair-' + i;
+
+                let leftDot = document.createElement('div');
+                leftDot.className = 'dna-dot';
+                leftDot.style.left = '0';
+                
+                let rightDot = document.createElement('div');
+                rightDot.className = 'dna-dot';
+                rightDot.style.right = '0';
+
+                let bar = document.createElement('div');
+                bar.className = 'dna-bar';
+
+                pair.appendChild(leftDot);
+                pair.appendChild(rightDot);
+                pair.appendChild(bar);
+                rail.appendChild(pair);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            let scrollY = window.scrollY;
+            let pairs = document.querySelectorAll('.dna-pair');
+            pairs.forEach((pair, index) => {
+                if(scrollY > (index * 15)) {
+                    pair.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
